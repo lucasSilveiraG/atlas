@@ -1,4 +1,4 @@
-name: Publicar no GitHub Pages
+name: Testes e aviso no GitHub Pages
 
 on:
   push:
@@ -24,10 +24,12 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      # Raiz: aviso de mudança. /antigo/: app, para exportar universos salvos aqui.
+      - run: mkdir site && cp github-pages/* site/ && cp -r dist site/antigo
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: dist
+          path: site
 
   deploy:
     needs: build

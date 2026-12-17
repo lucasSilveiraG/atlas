@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://atlas-historias.pages.dev/" />
+    <link rel="icon" href="./antigo/icon.svg" type="image/svg+xml" />
+    <title>O ATLAS mudou de endereço</title>
+    <style>
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0b0f17; color: #ece7dc; font: 17px/1.6 system-ui, sans-serif; }
+      main { max-width: 34rem; padding: 2rem; }
+      h1 { font: 600 2rem/1.2 Georgia, serif; }
+      a { color: #d4a256; }
+      a:focus-visible { outline: 2px solid #d4a256; outline-offset: 3px; }
+      .principal { display: inline-block; margin: .5rem 0 1.5rem; padding: .75rem 1.25rem; border-radius: .75rem; background: #d4a256; color: #0b0f17; font-weight: 600; text-decoration: none; }
+      section { padding: 1rem 1.25rem; border: 1px solid #d4a256; border-radius: .75rem; }
+      h2 { margin: 0; font-size: 1.1rem; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>O ATLAS mudou de endereço</h1>
+      <p>O novo endereço é <strong>atlas-historias.pages.dev</strong>.</p>
+      <a class="principal" href="https://atlas-historias.pages.dev/">Abrir o ATLAS</a>
+      <section id="dados" hidden>
+        <h2>Você tem universos salvos neste endereço</h2>
+        <p>Eles não passam sozinhos para o novo. Para levá-los:</p>
+        <ol>
+          <li><a href="./antigo/#/settings">Abra a versão antiga</a> e clique em “Fazer backup completo”.</li>
+          <li>No novo endereço, vá em Configurações, clique em “Restaurar backup” e escolha “Mesclar”.</li>
+        </ol>
+      </section>
+      <p id="sem-dados"><small>Criou universos aqui? <a href="./antigo/#/settings">Abra a versão antiga</a> para fazer o backup e restaurá-lo no novo endereço.</small></p>
+    </main>
+    <script>
+      // Só abre o banco se ele já existir, para não criar um vazio.
+      (async () => {
+        const bancos = await indexedDB.databases();
+        if (!bancos.some((b) => b.name === 'atlas')) return;
+        const pedido = indexedDB.open('atlas');
+        pedido.onsuccess = () => {
+          const db = pedido.result;
+          const total = db.transaction('universes').objectStore('universes').count();
+          total.onsuccess = () => {
+            document.getElementById('dados').hidden = total.result === 0;
+            document.getElementById('sem-dados').hidden = total.result > 0;
+            db.close();
+          };
+        };
+      })().catch(() => {});
+    </script>
+  </body>
+</html>

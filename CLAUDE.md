@@ -5,6 +5,7 @@ ATLAS: app de worldbuilding **local-first** (React 19 + TS strict + Vite 8 + Tai
 ## Comandos
 - `npm run dev` — dev server (porta 5173; `.claude/launch.json` tem a config `atlas-dev`)
 - `npm test` — Vitest (Node + fake-indexeddb); `npm run typecheck`; `npm run build`
+- `npm run deploy` — publica em https://atlas-historias.pages.dev (Cloudflare Pages); só com pedido do usuário. O push na `master` roda os testes e atualiza o aviso no GitHub Pages (`github-pages/`), não o site oficial
 - Sempre rode typecheck + testes antes de concluir uma mudança.
 
 ## Onde fica cada coisa

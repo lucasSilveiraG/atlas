@@ -1,5 +1,7 @@
 # ATLAS — estúdio de universos
 
+**Acesse: https://atlas-historias.pages.dev**
+
 ATLAS é um aplicativo **gratuito, de código aberto e local-first** para criar e organizar mundos fictícios: cosmologia, astronomia, geografia com editor de mapas, natureza, espécies, povos, culturas, idiomas (com dicionário e gerador de palavras), religiões, artes, política, economia, tecnologia, magia, personagens (árvore genealógica), organizações, história com calendários fictícios, objetos, ideias, grafo de conexões, busca global, central de consistência, canon e versões, projetos narrativos e biblioteca de mídia.
 
 - **Sem conta, sem servidor, sem telemetria.** Tudo fica no seu navegador (IndexedDB).
@@ -23,13 +25,16 @@ Na primeira abertura há um tour; o botão **Ver demonstração** cria o univers
 | `npm run build` | typecheck + build estático em `dist/` |
 | `npm run preview` | serve o build localmente |
 | `npm test` | testes (Vitest) |
+| `npm run deploy` | testa, gera o build e publica no Cloudflare Pages |
 | `npm run typecheck` | TypeScript estrito |
 
-## Publicar de graça
+## Publicação
 
-O build é estático e usa rotas com `#`, então funciona em qualquer hospedagem estática sem configuração extra:
-- **GitHub Pages**: publique a pasta `dist/` (ex.: action `actions/deploy-pages`). Funciona também em subpasta (`base: './'`).
-- **Netlify / Cloudflare Pages / Vercel**: comando `npm run build`, pasta de saída `dist`.
+O site oficial fica no **Cloudflare Pages** (projeto `atlas-historias`). Para publicar uma nova versão, rode `npm run deploy` com o Wrangler conectado à conta (`npx wrangler@4 login`).
+
+O endereço antigo, no GitHub Pages, mostra um aviso de mudança (pasta `github-pages/`) e mantém o app em `/antigo/`, para quem precisa exportar universos salvos lá.
+
+O build é estático e usa rotas com `#`, então também funciona em outras hospedagens estáticas: comando `npm run build`, pasta de saída `dist`.
 
 ## Atalhos
 `Ctrl+K` busca · `Ctrl+I` ideia rápida · `/` busca · no mapa: `V H M S T L A`, `Ctrl+Z`, `Ctrl+Shift+Z`, `Del`, `Enter`, `Esc`.
